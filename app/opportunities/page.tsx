@@ -81,7 +81,7 @@ const sections: Section[] = [
   {
     id: "teachers",
     title: "Certified Teachers",
-    blurb: "Registered Teachers and educational professionals",
+    blurb: "Registered Teachers and professionals in the education industry.",
     roles: [
       {
         id: "certified-teacher",
