@@ -23,6 +23,16 @@ export const faqCategories: FAQCategory[] = [
 
 export const faqs: FAQ[] = [
   {
+    question: "How do I join the r/IGCSE Discord server?",
+    category: "Community",
+    answer: (
+      <>
+        The r/IGCSE Discord Server is free to join by following our invite:{" "}
+        <TextLink href={socials.discord}>discord.gg/igcse</TextLink>.
+      </>
+    ),
+  },
+  {
     question: "Are r/IGCSE resources free?",
     answer:
       "Yes. The r/IGCSE resource repository is free to use, and all resources are shared to help students prepare for their exams.",
@@ -42,16 +52,6 @@ export const faqs: FAQ[] = [
         Applications for Helpers and Resource Creators are open year-round. You
         can find the details and application process on our{" "}
         <TextLink href="/opportunities">Opportunities page</TextLink>.
-      </>
-    ),
-  },
-  {
-    question: "How do I join the r/IGCSE Discord server?",
-    category: "Community",
-    answer: (
-      <>
-        The r/IGCSE Discord Server is free to join by following our invite:{" "}
-        <TextLink href={socials.discord}>discord.gg/igcse</TextLink>.
       </>
     ),
   },
