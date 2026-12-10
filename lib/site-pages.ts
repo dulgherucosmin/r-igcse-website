@@ -66,7 +66,7 @@ export const sitePages: SitePage[] = [
     priority: 0.5,
   },
   {
-    path: "/sessions",
+    path: "/exam-info",
     title: "Exam Sessions & Results Dates",
     description:
       "Check upcoming CAIE and Pearson Edexcel exam sessions, countdowns and results dates for IGCSE, O Level and AS/A Level. Confirm exam details with your school or exam centre.",

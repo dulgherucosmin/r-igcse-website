@@ -14,7 +14,7 @@ export const footerColumns: FooterColumn[] = [
     links: [
       { name: "Browse resources", href: "/resources" },
       { name: "Contribute a resource", href: "/opportunities" },
-      { name: "Exam Sessions information", href: "/sessions" },
+      { name: "Exam Sessions information", href: "/exam-info" },
       { name: "Report a mistake", href: "mailto:igcseresources.1@gmail.com" },
     ],
   },

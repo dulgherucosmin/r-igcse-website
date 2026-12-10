@@ -4,9 +4,9 @@ import { examBoards } from "@/data/events";
 import { pageMetadata } from "@/lib/metadata";
 import { sessionsJsonLd } from "@/lib/structured-data";
 
-export const metadata = pageMetadata("/sessions");
+export const metadata = pageMetadata("/exam-info");
 
-export default function SessionsPage() {
+export default function ExamsInfoPage() {
   return (
     <main className="page-container pt-12 pb-4 md:pt-20">
       <JsonLd data={sessionsJsonLd(examBoards)} />

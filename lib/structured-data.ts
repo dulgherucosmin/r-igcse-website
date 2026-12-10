@@ -160,14 +160,15 @@ export function subjectJsonLd(
   };
 }
 
-/** One Event per exam session for /sessions. */
+/** One Event per exam session for /exam-info. */
 export function sessionsJsonLd(boards: ExamBoard[]) {
-  const url = absolute("/sessions");
+  const entry = page("/exam-info");
+  const url = absolute(entry.path);
   return {
     "@context": CONTEXT,
     "@graph": [
       {
-        ...breadcrumbs([{ name: page("/sessions").title, path: "/sessions" }]),
+        ...breadcrumbs([{ name: entry.title, path: entry.path }]),
         "@id": `${url}#breadcrumb`,
       },
       ...boards.flatMap((board) =>

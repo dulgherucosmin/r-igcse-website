@@ -23,8 +23,8 @@ export const navItems: NavItem[] = [
   },
   {
     id: 5,
-    name: "Sessions",
-    href: "/sessions",
+    name: "Exams",
+    href: "/exam-info",
   },
   {
     id: 6,

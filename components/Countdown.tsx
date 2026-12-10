@@ -167,7 +167,7 @@ export default function Countdown({
 
         <CardContent className="mt-4 flex justify-center pt-0 md:px-10">
           <Link
-            href="/sessions"
+            href="/exam-info"
             className={cn(
               buttonVariants({ size: "lg" }),
               "bg-[#ff1a1a] text-white hover:bg-[#ff1a1a]/90",
