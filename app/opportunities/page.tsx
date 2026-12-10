@@ -29,7 +29,8 @@ type Apply =
   /** Shows a "Closed" badge. */
   | { type: "closed" }
   /** Shows a "No application needed" badge. */
-  | { type: "none" };
+  | { type: "none" }
+  | { type: "private" };
 
 type Role = {
   id: string;
@@ -70,11 +71,27 @@ const sections: Section[] = [
         title: "Resource Creator",
         color: "#f5a04a",
         description:
-          "A {@Resource Creator} is a member who has created custom resources for the students of r/IGCSE. They are given freedom on what subject(s) they want to create resources for and what they will cover.",
+          "A {@Resource Creator} is a student who has volunteered their time to create custom resources for the students of r/IGCSE. As a Resource Creator you are given freedom of what subject(s) you would like to create resources for, and the structure of what they will cover.\n\nResources will be regularly passed through a review process internally where we will ask Subject Helpers of said subject to provide a comprehensive and detailed review of the resource with feedback for improvements.",
+          //"A {@Resource Creator} is a student who has created custom resources for the students of r/IGCSE. They are given freedom on what subject(s) they want to create resources for and what they will cover.",
         apply: { type: "link", url: "https://forms.r-igcse.com/f/resource-contribution" },
       },
       
     ],
+  },
+  {
+    id: "teachers",
+    title: "Certified Teachers",
+    blurb: "Registered Teachers and professionals in the education industry.",
+    roles: [
+      {
+        id: "certified-teacher",
+        title: "Teachers",
+        color: "#c27c0e",
+        description:
+          "Our community provides a {@Certified Teacher} role to all those working in education that can provide legitimate proof of their work status. Teachers can access subject channels and help students wherever needed and provide academic support, they also have direct communication with r/IGCSE Staff.",
+        apply: { type: "private" }
+      }
+    ]
   },
   {
     id: "helpers",
@@ -144,6 +161,21 @@ const sections: Section[] = [
     ],
   },
   {
+    id: "hosts",
+    title: "Session Hosts",
+    blurb: "Study session hosts on our Discord.",
+    roles: [
+      {
+        id: "session-host",
+      title: "Study Session Host",
+      color: "#87CEEB",
+      description: 
+        "Study Session Hosts are members who have volunteered up their time to host a group study session on our Community Stage, in which they see hundreds of people attending. They have freedom over which subjects to cover, the content they run through, and how they organise their session.\n\nMost study sessions are recorded and uploaded to our YouTube channel, so don't worry if you miss out on one!",
+      apply: { type: "private"}
+      }
+    ]
+  },
+  {
     id: "teams",
     title: "Development & Community Teams",
     blurb: "Help build and run r/IGCSE behind the scenes.",
@@ -164,7 +196,7 @@ const sections: Section[] = [
       {
         id: "website-developer",
         title: "Website Developer",
-        color: "#b2ecff",
+        color: "#ff0000",
         description:
           "Website Developers are members from our Development Team who help maintain and develop the official r/IGCSE website.",
         note: "Applications for this position are not open at this time.",
@@ -231,7 +263,7 @@ const sections: Section[] = [
 ];
 
 const certificateDetails = [
-  "Your eligible role: Subject Helper, Resource Creator, Community Team member, Developer, or Discord/Reddit staff.",
+  "Your eligible role: Subject Helper, Resource Creator, Community Team member, Developer, Session Information, or Discord/Reddit staff.",
   "Your name, exactly as you want it to appear on the certificate.",
   "Details of your contribution, such as the subjects and syllabus codes you help with, resources you created, or your team/staff role.",
   "Your Discord or Reddit username, so we can verify your role.",
@@ -329,6 +361,12 @@ function ApplyAction({ apply, title }: { apply: Apply; title: string }) {
           No application needed
         </Badge>
       );
+    case "private":
+      return (
+        <Badge variant="secondary" className="shrink-0 text-sm">
+          Reach out on Discord
+        </Badge>
+      );
   }
 }
 
@@ -352,7 +390,7 @@ function RoleCard({ role }: { role: Role }) {
         <ApplyAction apply={role.apply} title={role.title} />
       </div>
 
-      <p className="mt-3 leading-relaxed text-muted-foreground">
+      <p className="mt-3 whitespace-pre-line leading-relaxed text-muted-foreground">
         <RichText text={role.description} color={role.color} />
       </p>
 
@@ -461,7 +499,7 @@ export default function Opportunities() {
             </h2>
             <p className="mt-5 text-lg leading-relaxed text-muted-foreground">
               We give Certificates of Appreciation only to Subject Helpers,
-              Resource Creators, the Community Team, Developers, and Discord or
+              Resource Creators, the Community Team, Developers, Session Hosts, and Discord or
               Reddit staff. Each certificate is signed by the Community Lead
               and has an issuing date and certificate number.
             </p>
@@ -476,7 +514,7 @@ export default function Opportunities() {
               className="absolute top-1/2 left-1/2 z-10 block aspect-[210/297] w-[48%] max-w-[190px] -translate-x-[90%] -translate-y-1/2 -rotate-6 overflow-hidden rounded-md border border-border bg-white shadow-xl shadow-black/20 outline-none transition-transform motion-safe:hover:scale-105 focus-visible:ring-3 focus-visible:ring-ring md:-translate-x-[70%]"
             >
               <iframe
-                src="/certificates/resource-creator-certificate.pdf#toolbar=0&navpanes=0&scrollbar=0"
+                src="/certificates/resource_creator_certificate.png#toolbar=0&navpanes=0&scrollbar=0"
                 title="Resource Creator certificate example"
                 loading="lazy"
                 tabIndex={-1}
@@ -490,7 +528,7 @@ export default function Opportunities() {
               className="absolute top-1/2 left-1/2 z-20 block aspect-[210/297] w-[48%] max-w-[190px] -translate-x-[10%] -translate-y-1/2 rotate-6 overflow-hidden rounded-md border border-border bg-white shadow-xl shadow-black/20 outline-none transition-transform motion-safe:hover:scale-105 focus-visible:ring-3 focus-visible:ring-ring md:translate-x-[10%]"
             >
               <iframe
-                src="/certificates/subject-helper-certificate.pdf#toolbar=0&navpanes=0&scrollbar=0"
+                src="/certificates/subject_helper_certificate.png#toolbar=0&navpanes=0&scrollbar=0"
                 title="Subject Helper certificate example"
                 loading="lazy"
                 tabIndex={-1}
