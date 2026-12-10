@@ -476,7 +476,7 @@ export default function Opportunities() {
               className="absolute top-1/2 left-1/2 z-10 block aspect-[210/297] w-[48%] max-w-[190px] -translate-x-[90%] -translate-y-1/2 -rotate-6 overflow-hidden rounded-md border border-border bg-white shadow-xl shadow-black/20 outline-none transition-transform motion-safe:hover:scale-105 focus-visible:ring-3 focus-visible:ring-ring md:-translate-x-[70%]"
             >
               <iframe
-                src="/certificates/resource-creator-certificate.pdf#toolbar=0&navpanes=0&scrollbar=0"
+                src="/certificates/resource_creator_certificate.png#toolbar=0&navpanes=0&scrollbar=0"
                 title="Resource Creator certificate example"
                 loading="lazy"
                 tabIndex={-1}
@@ -490,7 +490,7 @@ export default function Opportunities() {
               className="absolute top-1/2 left-1/2 z-20 block aspect-[210/297] w-[48%] max-w-[190px] -translate-x-[10%] -translate-y-1/2 rotate-6 overflow-hidden rounded-md border border-border bg-white shadow-xl shadow-black/20 outline-none transition-transform motion-safe:hover:scale-105 focus-visible:ring-3 focus-visible:ring-ring md:translate-x-[10%]"
             >
               <iframe
-                src="/certificates/subject-helper-certificate.pdf#toolbar=0&navpanes=0&scrollbar=0"
+                src="/certificates/subject_helper_certificate.png#toolbar=0&navpanes=0&scrollbar=0"
                 title="Subject Helper certificate example"
                 loading="lazy"
                 tabIndex={-1}
