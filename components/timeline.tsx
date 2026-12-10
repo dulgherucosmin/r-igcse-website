@@ -12,7 +12,6 @@ import { useEffect, useId, useLayoutEffect, useRef, useState } from "react";
 import { TextLink } from "@/components/text-link";
 import { Badge } from "@/components/ui/badge";
 import {
-  Item,
   ItemContent,
   ItemDescription,
   ItemMedia,
@@ -30,58 +29,74 @@ const LINE_INSET = 16;
 function TimelineItem({
   event,
   shown,
+  index,
 }: {
   event: TimelineEvent;
   shown: boolean;
+  index: number;
 }) {
   const Icon = timelineIcons[event.icon];
+  const leftSide = index % 2 === 0;
 
   return (
-    <li className="relative z-10">
-      <Item className="items-start px-2">
-        <ItemMedia
-          variant="icon"
+    <li className="relative z-10 grid grid-cols-[2.25rem_minmax(0,1fr)] items-start gap-x-4 lg:grid-cols-[minmax(0,1fr)_2.25rem_minmax(0,1fr)]">
+      <ItemMedia
+        variant="icon"
+        className={cn(
+          "col-start-1 row-start-1 size-9 rounded-full bg-secondary ring-4 ring-background transition-[color,box-shadow] duration-500 lg:col-start-2",
+          shown
+            ? "text-brand shadow-[0_0_0_1px_var(--primary),0_0_18px_-2px_var(--primary)]"
+            : "text-muted-foreground",
+        )}
+      >
+        <Icon
+          aria-hidden="true"
           className={cn(
-            "size-9 rounded-full bg-secondary ring-4 ring-background transition-[color,box-shadow] duration-500",
-            shown
-              ? "text-brand shadow-[0_0_0_1px_var(--primary),0_0_18px_-2px_var(--primary)]"
-              : "text-muted-foreground",
+            "size-5 transition-[filter,opacity] duration-500",
+            !shown && "opacity-50 grayscale",
           )}
-        >
-          <Icon
-            aria-hidden="true"
+        />
+      </ItemMedia>
+      <motion.div
+        className={cn(
+          "row-start-1 min-w-0",
+          leftSide
+            ? "col-start-2 lg:col-start-1"
+            : "col-start-2 lg:col-start-3",
+        )}
+        initial={false}
+        animate={shown ? { opacity: 1, y: 0 } : { opacity: 0.25, y: 12 }}
+        transition={{ duration: 0.5, ease: "easeOut" }}
+      >
+        <ItemContent className={cn(leftSide && "lg:items-end")}>
+          <Badge variant="secondary">
+            <time dateTime={event.date}>
+              {formatTimelineDate(event.date)}
+            </time>
+          </Badge>
+          <ItemTitle
             className={cn(
-              "size-5 transition-[filter,opacity] duration-500",
-              !shown && "opacity-50 grayscale",
+              "mt-1 text-lg font-semibold",
+              leftSide && "lg:text-right",
             )}
-          />
-        </ItemMedia>
-        <motion.div
-          className="min-w-0 flex-1"
-          initial={false}
-          animate={shown ? { opacity: 1, y: 0 } : { opacity: 0.25, y: 12 }}
-          transition={{ duration: 0.5, ease: "easeOut" }}
-        >
-          <ItemContent>
-            <Badge variant="secondary">
-              <time dateTime={event.date}>
-                {formatTimelineDate(event.date)}
-              </time>
-            </Badge>
-            <ItemTitle className="mt-1 text-lg font-semibold">
-              {event.title}
-            </ItemTitle>
-            <ItemDescription className="line-clamp-none text-base">
-              {event.body}
-            </ItemDescription>
-            {event.link && (
-              <TextLink href={event.link.href} className="mt-1 text-sm">
-                {event.link.label}
-              </TextLink>
+          >
+            {event.title}
+          </ItemTitle>
+          <ItemDescription
+            className={cn(
+              "line-clamp-none text-base",
+              leftSide && "lg:self-stretch lg:text-right",
             )}
-          </ItemContent>
-        </motion.div>
-      </Item>
+          >
+            {event.body}
+          </ItemDescription>
+          {event.link && (
+            <TextLink href={event.link.href} className="mt-1 text-sm">
+              {event.link.label}
+            </TextLink>
+          )}
+        </ItemContent>
+      </motion.div>
     </li>
   );
 }
@@ -155,7 +170,7 @@ export default function Timeline({ events }: { events: TimelineEvent[] }) {
         aria-hidden="true"
         viewBox="0 0 4 100"
         preserveAspectRatio="none"
-        className="pointer-events-none absolute top-4 left-[calc(1.625rem-2px)] h-[calc(100%-2rem)] w-1 overflow-visible"
+        className="pointer-events-none absolute top-4 left-4 h-[calc(100%-2rem)] w-1 overflow-visible lg:left-1/2 lg:-translate-x-1/2"
       >
         <defs>
           <linearGradient id={fillId} x1="0" x2="0" y1="0" y2="1">
@@ -210,6 +225,7 @@ export default function Timeline({ events }: { events: TimelineEvent[] }) {
           key={event.title}
           event={event}
           shown={reduceMotion || index < litCount}
+          index={index}
         />
       ))}
     </ol>

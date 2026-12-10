@@ -30,9 +30,27 @@ export const timeline = [
     icon: "handshake",
   },
   {
+    date: "2024-10-21",
+    title: "50,000 Reddit Members!",
+    body: "The r/igcse Subreddit reaches 50,000 members!",
+    icon: "reddit",
+  },
+  {
     date: "2025-09-14",
     title: "50,000 Server Members!",
     body: "The r/IGCSE Discord Server hits 50,000 server members!",
-    icon: "users",
+    icon: "discord",
+  },
+  {
+    date: "2026-05-03",
+    title: "100,000 Reddit Members!",
+    body: "The r/igcse Subreddit reaches 100,000 members!",
+    icon: "reddit",
+  },
+  {
+    date: "2026-05-16",
+    title: "Instagram Launch",
+    body: "A new place to follow r/IGCSE.",
+    icon: "instagram",
   },
 ] satisfies TimelineEvent[];
