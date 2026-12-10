@@ -1,5 +1,6 @@
 import { ArrowRightIcon, BooksIcon } from "@phosphor-icons/react/ssr";
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { TextLink } from "@/components/text-link";
@@ -25,7 +26,7 @@ function Row({
   children,
 }: {
   id: string;
-  title: string;
+  title: ReactNode;
   children: ReactNode;
 }) {
   return (
@@ -74,13 +75,31 @@ export default function About() {
       </dl>
 
       <div className="mt-14">
-        <Row id="mission-heading" title="Our mission">
+        <Row
+          id="mission-heading"
+          title={
+            <span className="inline-flex items-center gap-1 tracking-tight underline decoration-primary decoration-3 underline-offset-10">
+              <Image
+                src="/mission_flag.png"
+                alt=""
+                width={64}
+                height={64}
+                className="shrink-0 object-contain"
+              />
+              Our Mission
+            </span>
+          }
+        >
           <p>
-            We help students around the globe with IGCSE and AS/A Level notes,
-            subject guides and study sessions. Our{" "}
-            <TextLink href={socials.discord}>Discord server</TextLink> has
-            subject-specific channels where you can ask verified Subject Helpers
-            for help.
+            Our mission is to make exam preparation more approachable and
+            accessible for students around the world. We bring together
+            student-made notes and subject guides, peer-to-peer help, and
+            collaborative study sessions for CAIE and Edexcel IGCSE, O Level,
+            and AS/A Level. On our{" "}
+            <TextLink href={socials.discord}>Discord server</TextLink>,
+            subject-specific channels connect students with verified Subject
+            Helpers who can explain difficult topics, share study advice, and
+            help learners prepare with confidence.
           </p>
           <p>
             We are completely student-run, and every resource is written by
@@ -90,9 +109,27 @@ export default function About() {
           </p>
         </Row>
 
-        <Row id="repository-heading" title="The resource repository">
+        <Row
+          id="repository-heading"
+          title={
+            <span className="inline-flex items-center gap-1 tracking-tight underline decoration-primary decoration-3 underline-offset-10">
+              <Image
+                src="/book1.png"
+                alt=""
+                width={64}
+                height={64}
+                className="shrink-0 object-contain"
+              />
+              r/IGCSE Resources
+            </span>
+          }
+        >
           <p>
-            Our members have published {publishedResources} resources, all free
+            With our resource repository, we aim to provide free, high-quality resources
+            to all students who are taking these examinations who would benefit from them.
+            <br/><br/>
+            All of our resources are created by alumni students who have volunteerd to create these resources and had them published under r/IGCSE.
+            We currently have {publishedResources} resources published, all free
             to read in the{" "}
             <TextLink href="/resources">resource repository</TextLink>.
           </p>
@@ -105,16 +142,52 @@ export default function About() {
           </p>
         </Row>
 
+        <Row
+          id="volunteers-heading"
+          title={
+            <span className="inline-flex items-center gap-1 tracking-tight underline decoration-primary decoration-3 underline-offset-10">
+              <Image
+                src="/people.png"
+                alt=""
+                width={64}
+                height={64}
+                className="shrink-0 object-contain"
+              />
+              Our Volunteers
+            </span>
+          }
+        >
+          <p>
+            Our Subject Helpers support students in subject-specific channels
+            on Discord. They answer questions, explain difficult topics, and
+            host study sessions to help students prepare for their exams.
+          </p>
+          <p>
+            Resource Creators are students and alumni who have studied for or
+            sat the relevant exams. They volunteer to create and share notes,
+            guides, and other study materials, which are reviewed by staff and
+            Subject Helpers before being added to our free resource repository.
+          </p>
+          <p>
+            Other volunteers help keep the community welcoming and running
+            smoothly by moderating our Discord and Reddit spaces, coordinating
+            community work, and building and maintaining our website and bots.
+            Every role helps make r/IGCSE a more useful place for students.
+          </p>
+        </Row>
+
         <section aria-labelledby="story-heading">
           <Separator />
-          <div className="grid gap-6 py-10 md:grid-cols-[minmax(0,280px)_1fr] md:gap-12">
+          <div className="flex flex-col items-center gap-6 py-10 md:grid-cols-[minmax(0,280px)_1fr] md:gap-12">
             <h2
               id="story-heading"
-              className="text-2xl font-bold tracking-tight"
+              className="text-4xl font-bold tracking-tight underline decoration-primary decoration-3 underline-offset-10"
             >
-              Our story
+              Our Story
             </h2>
-            <Timeline events={timeline} />
+            <div className="w-full max-w-2xl">
+              <Timeline events={timeline} />
+            </div>
           </div>
         </section>
         <Separator />
