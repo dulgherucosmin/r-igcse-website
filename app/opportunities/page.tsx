@@ -161,6 +161,21 @@ const sections: Section[] = [
     ],
   },
   {
+    id: "hosts",
+    title: "Session Hosts",
+    blurb: "Study session hosts on our Discord.",
+    roles: [
+      {
+        id: "session-host",
+      title: "Study Session Host",
+      color: "#87CEEB",
+      description: 
+        "Study Session Hosts are members who have volunteered up their time to host a group study session on our Community Stage, in which they see hundreds of people attending. They have freedom over which subjects to cover, the content they run through, and how they organise their session.\n\nMost study sessions are recorded and uploaded to our YouTube channel, so don't worry if you miss out on one!",
+      apply: { type: "private"}
+      }
+    ]
+  },
+  {
     id: "teams",
     title: "Development & Community Teams",
     blurb: "Help build and run r/IGCSE behind the scenes.",
@@ -181,7 +196,7 @@ const sections: Section[] = [
       {
         id: "website-developer",
         title: "Website Developer",
-        color: "#b2ecff",
+        color: "#ff0000",
         description:
           "Website Developers are members from our Development Team who help maintain and develop the official r/IGCSE website.",
         note: "Applications for this position are not open at this time.",
@@ -248,7 +263,7 @@ const sections: Section[] = [
 ];
 
 const certificateDetails = [
-  "Your eligible role: Subject Helper, Resource Creator, Community Team member, Developer, or Discord/Reddit staff.",
+  "Your eligible role: Subject Helper, Resource Creator, Community Team member, Developer, Session Information, or Discord/Reddit staff.",
   "Your name, exactly as you want it to appear on the certificate.",
   "Details of your contribution, such as the subjects and syllabus codes you help with, resources you created, or your team/staff role.",
   "Your Discord or Reddit username, so we can verify your role.",
@@ -484,7 +499,7 @@ export default function Opportunities() {
             </h2>
             <p className="mt-5 text-lg leading-relaxed text-muted-foreground">
               We give Certificates of Appreciation only to Subject Helpers,
-              Resource Creators, the Community Team, Developers, and Discord or
+              Resource Creators, the Community Team, Developers, Session Hosts, and Discord or
               Reddit staff. Each certificate is signed by the Community Lead
               and has an issuing date and certificate number.
             </p>
