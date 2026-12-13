@@ -7,7 +7,6 @@ import {
   useMotionValue,
   useReducedMotion,
   useSpring,
-  type Variants,
 } from "motion/react";
 import Image from "next/image";
 import { useTheme } from "next-themes";
@@ -18,9 +17,12 @@ const CARD_WIDTH = 0.42;
 const CARD_HEIGHT = CARD_WIDTH * (1448 / 1024);
 const AUTOPLAY_MS = 4500;
 const MAX_TILT = 14;
-const SPREAD = 1.1;
 const FLING_DISTANCE = 110;
 const FLING_VELOCITY = 500;
+const SPREAD = 1.04;
+// A hovered back card slides outward along its slot offset and grows slightly.
+const HOVER_PUSH = 0.35;
+const HOVER_SCALE = 1.04;
 
 const SLOTS = [
   { x: 0, y: 0, rotate: 0 },
@@ -32,19 +34,7 @@ const SLOTS = [
   { x: -0.27, y: 0.19, rotate: -12 },
 ];
 
-const HOVER_RELEASE_MS = 80;
-
-const floatVariants: Variants = {
-  float: (duration: number) => ({
-    y: [0, -7, 0],
-    transition: {
-      duration,
-      repeat: Number.POSITIVE_INFINITY,
-      ease: "easeInOut",
-    },
-  }),
-  rest: { y: 0, transition: { duration: 0.2 } },
-};
+const BACK_SCALE = 0.84;
 
 const toCardPercent = (offset: number, size: number) =>
   `${(offset / size) * 100 - 50}%`;
@@ -167,31 +157,10 @@ export default function CoverStack() {
   const [hovered, setHovered] = useState<number | null>(null);
   const [active, setActive] = useState(false);
   const { resolvedTheme } = useTheme();
-  const dim =
+  const shade =
     resolvedTheme === "light"
-      ? { active: 0.97, idle: 0.92 }
-      : { active: 0.85, idle: 0.7 };
-  const leaveTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
-
-  const hoverCard = (coverIndex: number) => {
-    if (leaveTimer.current) clearTimeout(leaveTimer.current);
-    setHovered(coverIndex);
-  };
-
-  const unhoverCard = (coverIndex: number) => {
-    if (leaveTimer.current) clearTimeout(leaveTimer.current);
-    leaveTimer.current = setTimeout(
-      () => setHovered((current) => (current === coverIndex ? null : current)),
-      HOVER_RELEASE_MS,
-    );
-  };
-
-  useEffect(
-    () => () => {
-      if (leaveTimer.current) clearTimeout(leaveTimer.current);
-    },
-    [],
-  );
+      ? { active: 0.03, idle: 0.08 }
+      : { active: 0.15, idle: 0.3 };
 
   useEffect(() => {
     if (reduceMotion || active) return;
@@ -205,7 +174,7 @@ export default function CoverStack() {
   const spread = active && !reduceMotion ? SPREAD : 1;
   const transition = reduceMotion
     ? { duration: 0 }
-    : { type: "spring" as const, stiffness: 260, damping: 30, mass: 0.9 };
+    : { type: "spring" as const, stiffness: 200, damping: 26, mass: 0.9 };
 
   return (
     <section
@@ -213,7 +182,6 @@ export default function CoverStack() {
       className="mx-auto w-full max-w-[640px] select-none"
       onPointerEnter={() => setActive(true)}
       onPointerLeave={() => {
-        if (leaveTimer.current) clearTimeout(leaveTimer.current);
         setActive(false);
         setHovered(null);
       }}
@@ -230,12 +198,20 @@ export default function CoverStack() {
           const position = SLOTS[slot];
           const isFeatured = slot === 0;
           const isHovered = hovered === coverIndex && !isFeatured;
-          const floating = !reduceMotion && !isFeatured && !isHovered;
+          const bringForward = () =>
+            setOrder((current) => swapIntoFront(current, slot));
 
+          // The outer layer owns the card's resting position and is the only
+          // hover/click target. Hover effects move the inner layer, so the hit
+          // area never shifts under the cursor and hover can't flicker.
           return (
             <motion.div
               key={cover.driveId}
-              className="absolute top-1/2 left-1/2"
+              className={
+                isFeatured
+                  ? "absolute top-1/2 left-1/2"
+                  : "absolute top-1/2 left-1/2 cursor-pointer"
+              }
               style={{
                 width: `${CARD_WIDTH * 100}%`,
                 aspectRatio: "1024 / 1448",
@@ -245,17 +221,22 @@ export default function CoverStack() {
               animate={{
                 x: toCardPercent(position.x * spread, CARD_WIDTH),
                 y: toCardPercent(position.y * spread, CARD_HEIGHT),
-                rotate: isHovered ? 0 : position.rotate * spread,
-                scale: isFeatured ? 1 : isHovered ? 0.92 : 0.84,
-                opacity: 1,
-                filter:
-                  isFeatured || isHovered
-                    ? "brightness(1)"
-                    : active
-                      ? `brightness(${dim.active})`
-                      : `brightness(${dim.idle})`,
+                rotate: position.rotate * spread,
+                scale: isFeatured ? 1 : BACK_SCALE,
               }}
               transition={transition}
+              onPointerEnter={
+                isFeatured ? undefined : () => setHovered(coverIndex)
+              }
+              onPointerLeave={
+                isFeatured
+                  ? undefined
+                  : () =>
+                      setHovered((current) =>
+                        current === coverIndex ? null : current,
+                      )
+              }
+              onClick={isFeatured ? undefined : bringForward}
             >
               {isFeatured ? (
                 <FeaturedCover
@@ -266,25 +247,53 @@ export default function CoverStack() {
                   }
                 />
               ) : (
-                <motion.button
-                  type="button"
-                  aria-label={`Bring ${cover.subject} (${cover.code}) ${cover.title} to the front`}
-                  className="relative size-full overflow-hidden rounded-md shadow-xl shadow-black/15 outline-none dark:shadow-2xl dark:shadow-black/60 focus-visible:ring-3 focus-visible:ring-ring"
-                  variants={floatVariants}
-                  custom={3 + slot * 0.35}
+                <motion.div
+                  className="pointer-events-none size-full"
                   initial={false}
-                  animate={floating ? "float" : "rest"}
-                  whileTap={reduceMotion ? undefined : { scale: 0.94 }}
-                  onPointerEnter={() => hoverCard(coverIndex)}
-                  onPointerLeave={() => unhoverCard(coverIndex)}
-                  onFocus={() => hoverCard(coverIndex)}
-                  onBlur={() => unhoverCard(coverIndex)}
-                  onClick={() =>
-                    setOrder((current) => swapIntoFront(current, slot))
+                  animate={
+                    isHovered && !reduceMotion
+                      ? {
+                          x: `${position.x * HOVER_PUSH * 100}%`,
+                          y: `${position.y * HOVER_PUSH * 100}%`,
+                          scale: HOVER_SCALE,
+                        }
+                      : { x: "0%", y: "0%", scale: 1 }
                   }
+                  transition={transition}
                 >
-                  <CoverImage cover={cover} />
-                </motion.button>
+                  <button
+                    type="button"
+                    aria-label={`Bring ${cover.subject} (${cover.code}) ${cover.title} to the front`}
+                    className="relative size-full overflow-hidden rounded-md shadow-xl shadow-black/15 outline-none dark:shadow-2xl dark:shadow-black/60 focus-visible:ring-3 focus-visible:ring-ring"
+                    onFocus={() => setHovered(coverIndex)}
+                    onBlur={() =>
+                      setHovered((current) =>
+                        current === coverIndex ? null : current,
+                      )
+                    }
+                    onClick={(event) => {
+                      // Pointer clicks are handled by the outer hit area; this
+                      // only fires for keyboard activation.
+                      event.stopPropagation();
+                      bringForward();
+                    }}
+                  >
+                    <CoverImage cover={cover} />
+                    <motion.span
+                      aria-hidden="true"
+                      className="absolute inset-0 bg-black"
+                      initial={false}
+                      animate={{
+                        opacity: isHovered
+                          ? 0
+                          : active
+                            ? shade.active
+                            : shade.idle,
+                      }}
+                      transition={{ duration: 0.3, ease: "easeOut" }}
+                    />
+                  </button>
+                </motion.div>
               )}
             </motion.div>
           );
