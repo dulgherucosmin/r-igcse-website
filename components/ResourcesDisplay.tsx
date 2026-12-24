@@ -49,6 +49,7 @@ import {
 import type { DriveSubject } from "@/lib/drive";
 import { subjectsQueryOptions } from "@/lib/queries";
 import { filterParsers, searchQueryParser } from "@/lib/search-params";
+import { CustomLink } from "./ui/customlink";
 
 const LEGACY_SUBJECT_HASH = "#/subject/";
 const LEVEL_ALIASES: Record<string, readonly string[]> = {
@@ -64,6 +65,18 @@ const normalizeSearch = (value: string) =>
     .replaceAll("&", "and")
     .replace(/[^a-z0-9]+/g, " ")
     .trim();
+
+const subjectGroupOrder = (name: string) => {
+  const normalizedName = normalizeSearch(name);
+  if (normalizedName.includes("math")) return 0;
+  if (normalizedName === "physics") return 1;
+  if (normalizedName === "chemistry") return 2;
+  if (normalizedName === "biology") return 3;
+  if (normalizedName === "technology") return 4;
+  if (normalizedName === "business") return 5;
+  if (normalizedName === "humanities") return 6;
+  return 10;
+};
 
 const matchSubject = (subject: DriveSubject, query: string) => {
   const normalizedQuery = normalizeSearch(query);
@@ -142,7 +155,9 @@ function ResourcesView({
         )
         .sort(
           (a, b) =>
-            a.name.localeCompare(b.name) || a.board.localeCompare(b.board),
+            subjectGroupOrder(a.name) - subjectGroupOrder(b.name) ||
+            a.name.localeCompare(b.name) ||
+            a.board.localeCompare(b.board),
         ),
     [query, filters, subjects],
   );
@@ -191,7 +206,10 @@ function ResourcesView({
         </h1>
         <p className="mt-4 text-lg leading-relaxed text-muted-foreground">
           Free notes, guides and revision material for IGCSE, O Level and AS/A
-          Level, written by students who sat the exams.
+          Level, written by students who sat the exams.{" "}
+          <CustomLink href="/opportunities" target="_self">
+            How do I contribute?
+          </CustomLink>
         </p>
       </header>
 

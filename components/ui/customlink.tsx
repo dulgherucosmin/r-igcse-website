@@ -3,15 +3,17 @@ import { ReactNode } from "react";
 function CustomLink ({
   href,
   children,
+  target = "_blank",
 }: {
   href: string;
   children: ReactNode;
+  target?: "_blank" | "_self";
 }) {
   return (
     <a
       href={href}
-      target="_blank"
-      rel="noopener noreferrer"
+      target={target}
+      rel={target === "_blank" ? "noopener noreferrer" : undefined}
       className="font-medium text-foreground underline decoration-primary decoration-1.5 underline-offset-4 hover:text-primary"
     >
       {children}
