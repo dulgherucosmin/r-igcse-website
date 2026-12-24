@@ -65,6 +65,18 @@ const normalizeSearch = (value: string) =>
     .replace(/[^a-z0-9]+/g, " ")
     .trim();
 
+const subjectGroupOrder = (name: string) => {
+  const normalizedName = normalizeSearch(name);
+  if (normalizedName.includes("math")) return 0;
+  if (normalizedName === "physics") return 1;
+  if (normalizedName === "chemistry") return 2;
+  if (normalizedName === "biology") return 3;
+  if (normalizedName === "technology") return 4;
+  if (normalizedName === "business") return 5;
+  if (normalizedName === "humanities") return 6;
+  return 10;
+};
+
 const matchSubject = (subject: DriveSubject, query: string) => {
   const normalizedQuery = normalizeSearch(query);
   if (!normalizedQuery) return true;
@@ -142,7 +154,9 @@ function ResourcesView({
         )
         .sort(
           (a, b) =>
-            a.name.localeCompare(b.name) || a.board.localeCompare(b.board),
+            subjectGroupOrder(a.name) - subjectGroupOrder(b.name) ||
+            a.name.localeCompare(b.name) ||
+            a.board.localeCompare(b.board),
         ),
     [query, filters, subjects],
   );
