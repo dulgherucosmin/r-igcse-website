@@ -6,7 +6,8 @@ import { SITE_URL } from "@/lib/config";
 import { sitePages } from "@/lib/site-pages";
 
 const ogSize = { width: 1200, height: 630 };
-const OG_VERSION = "v3";
+export const OG_VERSION = "v8";
+const OG_TEXT_WIDTH = 560;
 
 const asset = (...parts: string[]) => join(process.cwd(), ...parts);
 const dataUri = async (path: string, type: string) =>
@@ -23,26 +24,6 @@ const [medium, black, logo, ...coverImages] = await Promise.all([
     ),
   ),
 ]);
-
-function Words({ text }: { text: string }) {
-  const seen = new Map<string, number>();
-  return (
-    <>
-      {text.split(" ").map((word) => {
-        const count = (seen.get(word) ?? 0) + 1;
-        seen.set(word, count);
-        return (
-          <span
-            key={`${word}-${count}`}
-            style={{ whiteSpace: "nowrap", marginRight: "0.25em" }}
-          >
-            {word}
-          </span>
-        );
-      })}
-    </>
-  );
-}
 
 const COVER = { width: 230, height: 326 };
 const fannedCovers = [
@@ -105,7 +86,7 @@ export function renderOgImage(path: string) {
       >
         <div style={{ display: "flex", alignItems: "center", gap: 20 }}>
           <img src={logo} width={64} height={67} alt="" />
-          <div style={{ fontSize: 40, fontWeight: 900 }}>r/IGCSE</div>
+          <div style={{ fontSize: 40, fontWeight: 900 }}>r/IGCSE Education</div>
         </div>
 
         <div style={{ display: "flex", flexDirection: "column", gap: 20 }}>
@@ -115,11 +96,11 @@ export function renderOgImage(path: string) {
               fontWeight: 900,
               lineHeight: 1.05,
               letterSpacing: "-0.02em",
-              display: "flex",
-              flexWrap: "wrap",
+              width: OG_TEXT_WIDTH,
+              whiteSpace: "normal",
             }}
           >
-            <Words text={page.title} />
+            {page.title}
           </div>
           <div
             style={{
@@ -127,11 +108,11 @@ export function renderOgImage(path: string) {
               fontWeight: 500,
               lineHeight: 1.35,
               color: "#c9bfbf",
-              display: "flex",
-              flexWrap: "wrap",
+              width: OG_TEXT_WIDTH,
+              whiteSpace: "normal",
             }}
           >
-            <Words text={page.description} />
+            {page.description}
           </div>
         </div>
 

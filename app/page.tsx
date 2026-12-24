@@ -25,6 +25,7 @@ import { socials } from "@/data/footer";
 import { introduction, stats } from "@/data/home";
 import { pageMetadata } from "@/lib/metadata";
 import { cn } from "@/lib/utils";
+import { SITE_URL } from "@/lib/config";
 
 export const metadata: Metadata = pageMetadata("");
 
@@ -78,6 +79,11 @@ function SectionHeading({ id, children }: { id: string; children: string }) {
 export default function Home() {
   return (
     <main>
+      <link
+        rel="discord:component-embed"
+        type="application/json"
+        href={`${SITE_URL}/embeds/home.json`}
+      />
       <section
         aria-labelledby="homepage-title"
         className="-mt-(--site-header-height) flex min-h-svh items-center overflow-x-clip pt-(--site-header-height)"

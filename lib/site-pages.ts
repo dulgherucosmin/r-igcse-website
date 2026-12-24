@@ -13,9 +13,9 @@ const url = (path: string) => `${SITE_URL}${path || "/"}`;
 export const sitePages: SitePage[] = [
   {
     path: "",
-    title: "r/IGCSE Resource Repository",
+    title: "r-igcse.com",
     description:
-      "Free, student-made IGCSE, O Level and AS/A Level study resources curated for CAIE & Edexcel from the r/IGCSE community.",
+      "Free, student-made IGCSE, O Level, and AS/A Level study resource curated for CAIE & Edexcel by the r/IGCSE Community.",
     priority: 1,
   },
   {
