@@ -21,7 +21,11 @@ import {
 import type { DriveResource, DriveSubject, SubjectLevel } from "@/lib/drive";
 import { LEVEL_NAMES } from "@/lib/drive-urls";
 import { findSubjectAssessment } from "@/lib/subject-assessments";
-import { GLOBAL_LINKS, SUBJECT_META } from "@/lib/subject-meta";
+import {
+  GLOBAL_LINKS,
+  getSubjectId,
+  SUBJECT_LINKS,
+} from "@/lib/subject-links";
 import { cn } from "@/lib/utils";
 
 const LEVEL_ORDER: SubjectLevel[] = ["IGCSE", "AS", "IAS", "AL", "IAL"];
@@ -63,12 +67,6 @@ export function SubjectDetails({
   resources: DriveResource[];
   title: ReactNode;
 }) {
-  const metadata = SUBJECT_META[subject.name];
-  const subjectCode =
-    subject.board === "CAIE"
-      ? (metadata?.code ?? subject.codes.join(" / "))
-      : subject.codes.join(" / ");
-  const links = [...(metadata?.links ?? []), ...GLOBAL_LINKS];
   const groups = groupByLevel(resources);
   const assessments = subject.levels
     .map((level) => findSubjectAssessment(subject.board, subject.name, level))
@@ -86,6 +84,29 @@ export function SubjectDetails({
             entry.track === assessment.track,
         ) === index,
     );
+  const subjectCode =
+    subject.board === "CAIE"
+      ? (assessments.find((assessment) => assessment.code)?.code ??
+        subject.codes.join(" / "))
+      : subject.codes.join(" / ");
+  const links = [
+    ...assessments.flatMap((assessment) =>
+      assessment.code
+        ? (SUBJECT_LINKS[
+            getSubjectId(assessment.board, assessment.track, assessment.code)
+          ]?.links ?? [])
+        : [],
+    ),
+    ...GLOBAL_LINKS,
+  ].filter(
+    (link, index, entries) =>
+      entries.findIndex(
+        (entry) =>
+          entry.url === link.url &&
+          entry.label === link.label &&
+          entry.provider === link.provider,
+      ) === index,
+  );
   // Only sections that are rendered below get a jump button.
   const sections: PageSection[] = [
     { id: "resources", label: "Resources" },
@@ -193,15 +214,23 @@ export function SubjectDetails({
               Study tools
             </h2>
             <p className="max-w-3xl leading-relaxed text-muted-foreground">
-              Explore these study tools and websites:{" "}
-              {links.map((link, index) => (
-                <Fragment key={`${link.url}${link.label}`}>
-                  {index > 0 && (index === links.length - 1 ? ", and " : ", ")}
-                  <TextLink href={link.url}>{link.label}</TextLink>
-                </Fragment>
-              ))}
-              .
+              Explore these study tools and websites:
             </p>
+            <ul className="mt-4 max-w-3xl space-y-3">
+              {links.map((link) => (
+                <li
+                  key={JSON.stringify([link.url, link.label, link.provider])}
+                  className="flex flex-col items-start gap-1"
+                >
+                  <TextLink href={link.url}>{link.label}</TextLink>
+                  {link.provider && (
+                    <span className="text-sm text-muted-foreground">
+                      Provided by {link.provider}
+                    </span>
+                  )}
+                </li>
+              ))}
+            </ul>
           </section>
         </>
       )}
