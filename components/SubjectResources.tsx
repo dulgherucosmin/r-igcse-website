@@ -64,6 +64,10 @@ export function SubjectDetails({
   title: ReactNode;
 }) {
   const metadata = SUBJECT_META[subject.name];
+  const subjectCode =
+    subject.board === "CAIE"
+      ? (metadata?.code ?? subject.codes.join(" / "))
+      : subject.codes.join(" / ");
   const links = [...(metadata?.links ?? []), ...GLOBAL_LINKS];
   const groups = groupByLevel(resources);
   const assessments = subject.levels
@@ -107,10 +111,10 @@ export function SubjectDetails({
             {title}
             <div
               className="mt-3 flex flex-wrap gap-2"
-              data-ai-content={`${metadata?.code ?? subject.codes.join(" / ")} · ${subject.board} · ${resources.length} ${resources.length === 1 ? "resource" : "resources"}`}
+              data-ai-content={`${subjectCode} · ${subject.board} · ${resources.length} ${resources.length === 1 ? "resource" : "resources"}`}
             >
               <Badge variant="secondary">
-                {metadata?.code ?? subject.codes.join(" / ")}
+                {subjectCode}
               </Badge>
               <Badge variant="secondary">{subject.board}</Badge>
               <Badge variant="outline">
