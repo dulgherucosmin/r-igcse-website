@@ -1,4 +1,6 @@
+import { notFound } from "next/navigation";
 import { Suspense } from "react";
+import { StatusAlert } from "@/components/resources-shared";
 import {
   SubjectDetails,
   subjectTitle,
@@ -8,10 +10,8 @@ import { SubjectDialog } from "@/components/subject-dialog";
 import { DialogTitle } from "@/components/ui/dialog";
 import { Separator } from "@/components/ui/separator";
 import { Skeleton } from "@/components/ui/skeleton";
-import { StatusAlert } from "@/components/resources-shared";
 import { DriveApiError } from "@/lib/drive";
 import { loadSubject, subjectParams } from "@/lib/subject-data";
-import { notFound } from "next/navigation";
 
 type Props = { params: Promise<{ subject: string }> };
 
@@ -40,6 +40,7 @@ async function SubjectModal({ params }: Props) {
     <SubjectDetails
       subject={subject}
       resources={resources}
+      fullPagePath={`/resources/${subject.id}`}
       title={
         <DialogTitle className={subjectTitleClassName}>
           {subjectTitle(subject)}

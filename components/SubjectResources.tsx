@@ -82,10 +82,12 @@ export function SubjectDetails({
   subject,
   resources,
   title,
+  fullPagePath,
 }: {
   subject: DriveSubject;
   resources: DriveResource[];
   title: ReactNode;
+  fullPagePath?: string;
 }) {
   const groups = groupByLevel(resources);
   const assessments = subject.levels
@@ -199,7 +201,7 @@ export function SubjectDetails({
         Every resource is written by volunteer students who sat the exam.
       </p>
 
-      <SectionNav sections={sections} />
+      <SectionNav sections={sections} fullPagePath={fullPagePath} />
 
       <Separator className="my-10" />
 
