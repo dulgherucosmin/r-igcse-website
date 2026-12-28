@@ -108,7 +108,7 @@ export const SUBJECT_LINKS: Record<string, SubjectLinks> = {
           "Physics for Everybody",
           "https://www.youtube.com/@physics.for.everybody",
         ],
-        ["Physics video", "https://youtu.be/XEQfd53H4oA"],
+        ["Science With Hazel", "https://youtu.be/XEQfd53H4oA"],
         [
           "Physics YouTube playlist",
           "https://www.youtube.com/playlist?list=PLW0gavSzhMlTWm6Sr5uN2Uv5TXHiZUq8b",
