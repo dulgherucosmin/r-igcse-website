@@ -1,7 +1,10 @@
 import {
   ArrowLeftIcon,
   ArrowUpRightIcon,
+  CardsIcon,
   EnvelopeSimpleIcon,
+  GlobeIcon,
+  YoutubeLogoIcon,
 } from "@phosphor-icons/react/ssr";
 import Link from "next/link";
 import { Fragment, type ReactNode } from "react";
@@ -40,10 +43,11 @@ const LEVEL_ORDER: SubjectLevel[] = ["IGCSE", "AS", "IAS", "AL", "IAL"];
 const STUDY_TOOL_CATEGORIES: {
   type: SubjectLinkType;
   title: string;
+  icon: typeof GlobeIcon | typeof CardsIcon | typeof YoutubeLogoIcon;
 }[] = [
-  { type: "websites", title: "Websites" },
-  { type: "flashcards", title: "Flashcards" },
-  { type: "youtube", title: "YouTube Channels" },
+  { type: "websites", title: "Websites", icon: GlobeIcon },
+  { type: "flashcards", title: "Flashcards", icon: CardsIcon },
+  { type: "youtube", title: "YouTube Channels", icon: YoutubeLogoIcon },
 ];
 
 const sectionClassName =
@@ -256,7 +260,11 @@ export function SubjectDetails({
               {linkGroups.map((group) => (
                 <li key={group.type}>
                   <Card className="h-full ring-0 shadow-none dark:shadow-none">
-                    <CardHeader>
+                    <CardHeader className="flex flex-row items-center gap-3">
+                      <group.icon
+                        aria-hidden="true"
+                        className="size-5 text-primary"
+                      />
                       <CardTitle>{group.title}</CardTitle>
                     </CardHeader>
                     <CardContent>
