@@ -4,17 +4,9 @@ import Link from "next/link";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
 import { buttonVariants } from "@/components/ui/button";
-import {
-  Item,
-  ItemContent,
-  ItemDescription,
-  ItemMedia,
-  ItemTitle,
-} from "@/components/ui/item";
-import { Separator } from "@/components/ui/separator";
 import { Discord } from "@/components/ui/svgs/discord";
 import { socials } from "@/data/footer";
-import { type TeamMember, teamRoles } from "@/data/team";
+import { type TeamMember, teamCategories, websiteTesters } from "@/data/team";
 import { pageMetadata } from "@/lib/metadata";
 import { cn } from "@/lib/utils";
 
@@ -38,8 +30,13 @@ function MemberAvatar({
   className?: string;
 }) {
   return (
-    <Avatar data-ai-ignore className={cn("ring-1 ring-border", className)}>
-      {member.avatar && <AvatarImage src={member.avatar} alt="" />}
+    <Avatar data-ai-ignore className={cn("ring-1 ring-border motion-safe:hover:animate-[avatar-float_1400ms_ease-in-out_infinite]", className)}>
+      <AvatarImage
+        src={member.avatar}
+        alt=""
+        loading="lazy"
+        decoding="async"
+      />
       <AvatarFallback className="bg-secondary font-bold text-foreground">
         {getInitials(member.name)}
       </AvatarFallback>
@@ -47,10 +44,14 @@ function MemberAvatar({
   );
 }
 
-const [leadRole, ...teams] = teamRoles;
-const volunteerCount = teamRoles.reduce(
-  (total, role) => total + role.members.length,
-  0,
+const volunteerCount = teamCategories.reduce(
+  (total, category) =>
+    total +
+    category.roles.reduce(
+      (categoryTotal, role) => categoryTotal + role.members.length,
+      0,
+    ),
+  websiteTesters.length,
 );
 
 export default function Team() {
@@ -63,95 +64,126 @@ export default function Team() {
         <p className="mt-5 text-lg leading-relaxed text-muted-foreground">
           r/IGCSE is run entirely by student volunteers who moderate the
           community, build the website and bots, and write the resources you
-          study from.
+          study from. Our website testers and feedback crew also help us improve
+          the site.
         </p>
         <div
           className="mt-6 flex flex-wrap gap-2"
-          data-ai-content={`${volunteerCount} volunteers across ${teamRoles.length} teams.`}
+          data-ai-content={`${volunteerCount} volunteers across ${teamCategories.length} staff categories.`}
         >
           <Badge variant="secondary" className="text-sm">
             {volunteerCount} volunteers
           </Badge>
           <Badge variant="secondary" className="text-sm">
-            {teamRoles.length} teams
+            {teamCategories.length} staff categories
           </Badge>
         </div>
       </header>
 
-      {leadRole && (
-        <section
-          aria-labelledby="lead-heading"
-          className="mt-14 flex flex-col gap-6 sm:flex-row sm:items-center"
-        >
-          {leadRole.members.map((member) => (
-            <MemberAvatar
-              key={member.name}
-              member={member}
-              className="size-24 text-2xl ring-2 ring-primary"
-            />
-          ))}
-          <div className="max-w-2xl">
-            <h2 id="lead-heading" className="text-2xl font-bold">
-              {leadRole.members.map((member) => member.name).join(", ")}
-            </h2>
-            <p className="text-muted-foreground">{leadRole.role}</p>
-            <p className="mt-2 leading-relaxed text-muted-foreground">
-              {leadRole.description}
-            </p>
-          </div>
-        </section>
-      )}
+      <div className="mt-14 space-y-14">
+        {teamCategories.map((category) => {
+          const categoryId = `${category.category.toLowerCase().replaceAll(" ", "-")}-heading`;
+          const roles =
+            category.category === "Community Team"
+              ? [
+                  {
+                    role: category.category,
+                    members: category.roles.flatMap((role) => role.members),
+                  },
+                ]
+              : category.roles;
 
-      <div className="mt-14">
-        {teams.map((group) => (
-          <section key={group.role} aria-labelledby={`${group.role}-heading`}>
-            <Separator />
-            <div className="grid gap-6 py-10 md:grid-cols-[minmax(0,280px)_1fr] md:gap-12">
-              <div>
-                <h2
-                  id={`${group.role}-heading`}
-                  className="text-2xl font-bold tracking-tight"
-                >
-                  {group.role}
-                </h2>
-                <p className="mt-2 leading-relaxed text-muted-foreground">
-                  {group.description}
-                </p>
-                <Badge variant="outline" className="mt-3">
-                  {group.members.length}{" "}
-                  {group.members.length === 1 ? "member" : "members"}
-                </Badge>
+          return (
+            <section key={category.category} aria-labelledby={categoryId}>
+              <h2
+                id={categoryId}
+                className="mb-2 text-center text-3xl font-bold tracking-tight"
+              >
+                {category.category}
+              </h2>
+              <h3
+                className="mb-12 text-center text-xl text-muted-foreground tracking-tight"
+              >
+                {category.description}
+              </h3>
+              <div className="space-y-8">
+                {roles.map((role) => {
+                  const roleId = `${categoryId}-${role.role.toLowerCase().replaceAll(" ", "-")}`;
+                  const membersClassName =
+                    role.role === "Community Lead"
+                      ? "flex flex-wrap justify-center gap-6"
+                      : "grid grid-cols-2 justify-items-center gap-x-3 gap-y-6 sm:grid-cols-3 lg:grid-cols-5";
+
+                  return (
+                    <section
+                      key={role.role}
+                      aria-labelledby={roleId}
+                      className="space-y-5"
+                    >
+                      {role.members.length > 0 ? (
+                        <ul className={membersClassName}>
+                          {role.members.map((member) => (
+                            <li
+                              key={member.name}
+                              className="flex w-full max-w-56 flex-col items-center gap-2 text-center"
+                            >
+                              <MemberAvatar
+                                member={member}
+                                className={
+                                  role.role === "Community Lead"
+                                    ? "size-20 text-2xl ring-2 ring-primary sm:size-24"
+                                    : "size-20 sm:size-24"
+                                }
+                              />
+                              <span className="w-full truncate font-semibold">
+                                {member.name}
+                              </span>
+                              <span className="text-sm text-muted-foreground">
+                                {member.title}
+                              </span>
+                              {member.joined && (
+                                <span className="text-xs text-muted-foreground">
+                                  {member.joined} - Present
+                                </span>
+                              )}
+                            </li>
+                          ))}
+                        </ul>
+                      ) : (
+                        <p className="text-center text-sm text-muted-foreground">
+                          Members will be added soon.
+                        </p>
+                      )}
+                    </section>
+                  );
+                })}
               </div>
-              <ul className="grid grid-cols-2 content-start gap-x-2 gap-y-1 xl:grid-cols-3">
-                {group.members.map((member) => (
-                  <Item
-                    key={member.name}
-                    size="sm"
-                    className="px-2"
-                    render={<li />}
-                  >
-                    <ItemMedia>
-                      <MemberAvatar
-                        member={member}
-                        className="size-9 sm:size-11"
-                      />
-                    </ItemMedia>
-                    <ItemContent className="min-w-0 gap-0">
-                      <ItemTitle className="w-full truncate text-sm font-semibold sm:text-base">
-                        {member.name}
-                      </ItemTitle>
-                      <ItemDescription className="truncate text-xs sm:text-sm">
-                        {member.title}
-                      </ItemDescription>
-                    </ItemContent>
-                  </Item>
-                ))}
-              </ul>
-            </div>
-          </section>
-        ))}
-        <Separator />
+            </section>
+          );
+        })}
       </div>
+
+      <section
+        aria-labelledby="testers-heading"
+        className="mt-16 border-t pt-10"
+      >
+        <h2 id="testers-heading" className="text-2xl font-bold tracking-tight">
+          r/IGCSE Website Testers/Feedback Crew
+        </h2>
+        <p className="mt-2 max-w-2xl leading-relaxed text-muted-foreground">
+          They test the website and share feedback to help us make it better.
+        </p>
+        <ul className="mt-5 flex flex-wrap gap-2">
+          {websiteTesters.map((name) => (
+            <li
+              key={name}
+              className="rounded-full border px-3 py-1.5 text-sm font-medium"
+            >
+              {name}
+            </li>
+          ))}
+        </ul>
+      </section>
 
       <section
         aria-labelledby="join-heading"

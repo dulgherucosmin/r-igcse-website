@@ -26,6 +26,7 @@ export const footerColumns: FooterColumn[] = [
       { name: "Opportunities", href: "/opportunities" },
       { name: "Partners", href: "/partners" },
       { name: "Official Bot", href: "/official-bot" },
+      { name: "Joke Shop", href: "/shop" },
     ],
   },
 ];

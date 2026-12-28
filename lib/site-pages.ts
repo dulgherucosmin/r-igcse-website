@@ -52,6 +52,12 @@ export const sitePages: SitePage[] = [
     priority: 0.5,
   },
   {
+    path: "/shop",
+    title: "r/IGCSE Shop",
+    description: "Browse the unofficial r/IGCSE joke-shop collection.",
+    priority: 0.3,
+  },
+  {
     path: "/official-bot",
     title: "r/IGCSE Official Bot",
     description:
