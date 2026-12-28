@@ -82,10 +82,13 @@ export default function PaperStructure({
     >
       <h2
         id="paper-structure-heading"
-        className="mb-4 text-xl font-bold tracking-tight"
+        className="mb-6 font-bold tracking-tight text-2xl underline decoration-primary decoration-3 underline-offset-8"
       >
-        Exam Papers Information & Weightage
+        Exam Paper Structure
       </h2>
+      <p className="mb-4 leading-relaxed text-muted-foreground">
+        Here we have summarised the core content of the syllabus and how each paper is structured for your exams.  
+      </p>
 
       <SyllabusLinks syllabus={assessment.syllabus} />
 
@@ -128,6 +131,7 @@ export default function PaperStructure({
           ))}
         </div>
       )}
+      <p className="mt-4 ml-2 mb-4 max-w-3xl leading-relaxed text-muted-foreground">*Summaries for each exam paper were scraped using an AI (LLM) Model and may be inaccurate. Please contact us on Discord if you find a mistake.</p>
     </section>
   );
 }
