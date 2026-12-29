@@ -1,5 +1,6 @@
 import { cacheLife } from "next/cache";
 import {
+  findResourceBankFolders,
   getSubjectResources,
   listDriveResources,
   listSubjects,
@@ -21,6 +22,12 @@ export async function loadSubjects() {
   "use cache";
   cacheLife("hours");
   return listSubjects().catch(() => []);
+}
+
+export async function loadResourceBankFolders(folderNames: string[]) {
+  "use cache";
+  cacheLife("hours");
+  return findResourceBankFolders(folderNames);
 }
 
 export async function subjectParams() {

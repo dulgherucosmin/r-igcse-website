@@ -1,6 +1,10 @@
 import "server-only";
 import { CATEGORIES, type Category } from "./categories";
-import { API_KEY, ROOT_FOLDER_ID } from "./config";
+import {
+  API_KEY,
+  RESOURCE_BANK_ROOT_FOLDER_ID,
+  ROOT_FOLDER_ID,
+} from "./config";
 import {
   normalizeSubjectName,
   SUBJECT_CATALOG,
@@ -21,6 +25,11 @@ interface DriveFile {
   mimeType: string;
   webViewLink?: string;
   modifiedTime?: string;
+}
+
+export interface DriveFolder {
+  id: string;
+  name: string;
 }
 
 export interface DriveSubject {
@@ -101,6 +110,28 @@ async function list(parent: string): Promise<DriveFile[]> {
   } while (token);
 
   return out;
+}
+
+function normalizeFolderName(name: string) {
+  return name.toLowerCase().replace(/[^a-z0-9]/g, "");
+}
+
+export async function findResourceBankFolders(
+  folderNamePrefixes: string[],
+): Promise<DriveFolder[]> {
+  const normalizedPrefixes = folderNamePrefixes.map(normalizeFolderName);
+  if (normalizedPrefixes.length === 0) return [];
+
+  const files = await list(RESOURCE_BANK_ROOT_FOLDER_ID);
+  const folders = files.filter(
+    (file) =>
+      file.mimeType === FOLDER &&
+      normalizedPrefixes.some((prefix) =>
+        normalizeFolderName(file.name).startsWith(prefix),
+      ),
+  );
+
+  return folders.map(({ id, name }) => ({ id, name }));
 }
 
 function normalizeBoard(value: string): Board | null {

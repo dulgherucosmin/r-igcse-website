@@ -7,8 +7,9 @@ import {
   YoutubeLogoIcon,
 } from "@phosphor-icons/react/ssr";
 import Link from "next/link";
-import { Fragment, type ReactNode } from "react";
+import { Fragment, Suspense, type ReactNode } from "react";
 import PaperStructure from "@/components/PaperStructure";
+import { ResourceBank, ResourceBankSkeleton } from "@/components/resource-bank";
 import { ResourceGrid } from "@/components/resource-grid";
 import {
   BackgroundArt,
@@ -151,6 +152,7 @@ export function SubjectDetails({
     ...(assessments.length > 0
       ? [{ id: "papers-info", label: "Papers Info" }]
       : []),
+    { id: "resource-bank", label: "Resource Bank" },
   ];
 
   return (
@@ -327,6 +329,12 @@ export function SubjectDetails({
           />
         </Fragment>
       ))}
+      <Separator className="my-10" />
+      <div id="resource-bank" className={sectionClassName}>
+        <Suspense fallback={<ResourceBankSkeleton />}>
+          <ResourceBank subject={subject} />
+        </Suspense>
+      </div>
     </>
   );
 }

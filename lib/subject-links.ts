@@ -50,11 +50,11 @@ export const SUBJECT_LINKS: Record<string, SubjectLinks> = {
       ]),
       ...typedLinks("youtube", [
         [
-          "Biology video",
+          "Science with Hazel",
           "https://www.youtube.com/watch?v=ThfGvCShY6w&feature=youtu.be",
         ],
         [
-          "Biology YouTube channel",
+          "Biology with Zhan Xuan",
           "https://www.youtube.com/channel/UC8J8N1zdAYAsI_dtJXiflVQ",
         ],
       ]),
@@ -110,7 +110,7 @@ export const SUBJECT_LINKS: Record<string, SubjectLinks> = {
         ],
         ["Science With Hazel", "https://youtu.be/XEQfd53H4oA"],
         [
-          "Physics YouTube playlist",
+          "FuseSchool",
           "https://www.youtube.com/playlist?list=PLW0gavSzhMlTWm6Sr5uN2Uv5TXHiZUq8b",
         ],
       ]),
@@ -132,7 +132,7 @@ export const SUBJECT_LINKS: Record<string, SubjectLinks> = {
       ...typedLinks("youtube", [
         ["Bow Tie Teacher", "https://www.youtube.com/c/BowTieTeacher/videos"],
         [
-          "Maths YouTube channel",
+          "Science And Math",
           "https://www.youtube.com/channel/UCOmJSEfZeWowYjQH11jlC9A",
         ],
         ["Corbettmaths", "https://www.youtube.com/c/corbettmaths/videos"],
@@ -154,7 +154,7 @@ export const SUBJECT_LINKS: Record<string, SubjectLinks> = {
           "https://www.youtube.com/user/MsiaFreeEducation",
         ],
         [
-          "Additional Mathematics playlist",
+          "Thomas Davis",
           "https://www.youtube.com/playlist?list=PL1UnQ8WsLG10zNSLb3V2J5_HEniUgcl3S",
         ],
       ]),
@@ -176,7 +176,7 @@ export const SUBJECT_LINKS: Record<string, SubjectLinks> = {
       ]),
       ...typedLinks("youtube", [
         [
-          "Economics YouTube channel",
+          "Edex World",
           "https://www.youtube.com/channel/UC9PJT2TggkhAufvJEVW15Yw",
         ],
       ]),
@@ -221,11 +221,7 @@ export const SUBJECT_LINKS: Record<string, SubjectLinks> = {
       ]),
       ...typedLinks("youtube", [
         [
-          "Geography YouTube playlist",
-          "https://www.youtube.com/playlist?list=PLS-TIpNmaiIBTE24yb-bKMKVMflfTnH-g",
-        ],
-        [
-          "Geography YouTube channel",
+          "Adedayo Lawal",
           "https://www.youtube.com/channel/UCVb6hhIEvxDAWp22EPAroqQ/videos",
         ],
       ]),
@@ -263,15 +259,11 @@ export const SUBJECT_LINKS: Record<string, SubjectLinks> = {
       ]),
       ...typedLinks("youtube", [
         [
-          "Computer Science YouTube channel",
+          "Raheel Ajani",
           "https://www.youtube.com/channel/UC7mcuyN7CoNHp-ORDL4MYvA",
         ],
         [
-          "Computer Science YouTube channel",
-          "https://www.youtube.com/channel/UCrkzHfM5fnDAR2U2LT53sAg",
-        ],
-        [
-          "Computer Science YouTube channel",
+          "Computing Knowledge",
           "https://www.youtube.com/channel/UCv3shFwrf8Nu3sOUbBcRuLw",
         ],
       ]),
@@ -306,7 +298,7 @@ export const SUBJECT_LINKS: Record<string, SubjectLinks> = {
       ]),
       ...typedLinks("youtube", [
         [
-          "Business YouTube channel",
+          "Cambridge Essentials",
           "https://www.youtube.com/channel/UCBghNFKu4_j9YpHg4o-TQOg",
         ],
         ["Mazin Nasr", "https://www.youtube.com/user/mazinnasr"],
@@ -420,11 +412,11 @@ export const SUBJECT_LINKS: Record<string, SubjectLinks> = {
       ]),
       ...typedLinks("youtube", [
         [
-          "Malay YouTube channel",
+          "I Wanna Learn Malay",
           "https://www.youtube.com/channel/UCO5B3vQDQcQNCcHv2UbZV0Q",
         ],
         [
-          "Malay YouTube channel",
+          "Sierra Lisse",
           "https://www.youtube.com/channel/UCS4bgrp3KfdEeBQAbkiCTqA",
         ],
       ]),
@@ -438,7 +430,7 @@ export const SUBJECT_LINKS: Record<string, SubjectLinks> = {
   "CAIE-AS-&-A-LEVEL-9709": {
     links: typedLinks("youtube", [
       [
-        "Additional Mathematics playlist",
+        "Thomas Davis",
         "https://www.youtube.com/playlist?list=PL1UnQ8WsLG10zNSLb3V2J5_HEniUgcl3S",
       ],
     ]),
