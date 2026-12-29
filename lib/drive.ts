@@ -1,6 +1,10 @@
 import "server-only";
 import { CATEGORIES, type Category } from "./categories";
-import { API_KEY, ROOT_FOLDER_ID } from "./config";
+import {
+  API_KEY,
+  RESOURCE_BANK_ROOT_FOLDER_ID,
+  ROOT_FOLDER_ID,
+} from "./config";
 import {
   normalizeSubjectName,
   SUBJECT_CATALOG,
@@ -21,6 +25,11 @@ interface DriveFile {
   mimeType: string;
   webViewLink?: string;
   modifiedTime?: string;
+}
+
+export interface DriveFolder {
+  id: string;
+  name: string;
 }
 
 export interface DriveSubject {
@@ -103,6 +112,28 @@ async function list(parent: string): Promise<DriveFile[]> {
   return out;
 }
 
+function normalizeFolderName(name: string) {
+  return name.toLowerCase().replace(/[^a-z0-9]/g, "");
+}
+
+export async function findResourceBankFolders(
+  folderNamePrefixes: string[],
+): Promise<DriveFolder[]> {
+  const normalizedPrefixes = folderNamePrefixes.map(normalizeFolderName);
+  if (normalizedPrefixes.length === 0) return [];
+
+  const files = await list(RESOURCE_BANK_ROOT_FOLDER_ID);
+  const folders = files.filter(
+    (file) =>
+      file.mimeType === FOLDER &&
+      normalizedPrefixes.some((prefix) =>
+        normalizeFolderName(file.name).startsWith(prefix),
+      ),
+  );
+
+  return folders.map(({ id, name }) => ({ id, name }));
+}
+
 function normalizeBoard(value: string): Board | null {
   const board = value.trim().toUpperCase();
   if (board === "CAIE") return "CAIE";
@@ -137,6 +168,13 @@ const SUBJECTS_BY_KEY = new Map(
     normalizeSubjectName(subject.name),
     subject,
   ]),
+);
+type ResourceBankCatalogEntry = (typeof SUBJECT_CATALOG)[number] & {
+  resourceBankCode: string;
+};
+const RESOURCE_BANK_SUBJECTS = SUBJECT_CATALOG.filter(
+  (subject): subject is ResourceBankCatalogEntry =>
+    subject.resourceBankCode !== undefined,
 );
 
 const FIELD_SEPARATOR = /\s+[|_]\s+/;
@@ -292,8 +330,37 @@ function subjectsFromResources(resources: DriveResource[]): DriveSubject[] {
   });
 }
 
+function resourceBankSubject(
+  entry: ResourceBankCatalogEntry,
+): DriveSubject {
+  return {
+    id: boardSubjectId("CAIE", entry.name, "IGCSE"),
+    name: entry.name,
+    category: entry.category,
+    board: "CAIE",
+    track: "IGCSE",
+    levels: ["IGCSE"],
+    codes: [entry.resourceBankCode],
+    resourceCount: 0,
+  };
+}
+
 export async function listSubjects(): Promise<DriveSubject[]> {
-  return subjectsFromResources(await listDriveResources());
+  const subjects = subjectsFromResources(await listDriveResources());
+  const existingIds = new Set(subjects.map((subject) => subject.id));
+  const resourceBankSubjects = RESOURCE_BANK_SUBJECTS.map(
+    resourceBankSubject,
+  ).filter((subject) => !existingIds.has(subject.id));
+
+  return [...subjects, ...resourceBankSubjects].sort((a, b) => {
+    const categoryOrder =
+      CATEGORIES.indexOf(a.category) - CATEGORIES.indexOf(b.category);
+    return (
+      categoryOrder ||
+      a.name.localeCompare(b.name) ||
+      a.board.localeCompare(b.board)
+    );
+  });
 }
 
 export async function getSubjectResources(
@@ -302,10 +369,18 @@ export async function getSubjectResources(
   const resources = (await listDriveResources()).filter(
     (resource) => resource.subjectId === id,
   );
-  if (resources.length === 0) return null;
-
   const subject = subjectsFromResources(resources).find(
     (item) => item.id === id,
   );
-  return subject ? { subject, resources } : null;
+  if (subject) return { subject, resources };
+
+  const resourceBankSubjectEntry = RESOURCE_BANK_SUBJECTS.find(
+    (entry) => boardSubjectId("CAIE", entry.name, "IGCSE") === id,
+  );
+  return resourceBankSubjectEntry
+    ? {
+        subject: resourceBankSubject(resourceBankSubjectEntry),
+        resources,
+      }
+    : null;
 }

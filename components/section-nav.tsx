@@ -1,6 +1,6 @@
 "use client";
 
-import type { MouseEvent } from "react";
+import { type MouseEvent, useEffect } from "react";
 import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
@@ -43,8 +43,31 @@ function jumpTo(target: HTMLElement) {
   );
 }
 
-export function SectionNav({ sections }: { sections: PageSection[] }) {
+export function SectionNav({
+  sections,
+  fullPagePath,
+}: {
+  sections: PageSection[];
+  fullPagePath?: string;
+}) {
+  useEffect(() => {
+    const url = new URL(window.location.href);
+    const sectionId = url.searchParams.get("previewSection");
+    if (!sectionId) return;
+
+    url.searchParams.delete("previewSection");
+    window.history.replaceState(
+      null,
+      "",
+      `${url.pathname}${url.search}${url.hash}`,
+    );
+
+    const target = document.getElementById(sectionId);
+    if (target) jumpTo(target);
+  }, []);
+
   function handleClick(event: MouseEvent<HTMLAnchorElement>, id: string) {
+    if (fullPagePath) return;
     if (
       event.button !== 0 ||
       event.metaKey ||
@@ -71,7 +94,11 @@ export function SectionNav({ sections }: { sections: PageSection[] }) {
       {sections.map((section) => (
         <a
           key={section.id}
-          href={`#${section.id}`}
+          href={
+            fullPagePath
+              ? `${fullPagePath}?previewSection=${encodeURIComponent(section.id)}#${encodeURIComponent(section.id)}`
+              : `#${section.id}`
+          }
           onClick={(event) => handleClick(event, section.id)}
           className={cn(
             buttonVariants({ variant: "outline", size: "sm" }),

@@ -3,5 +3,5 @@ export const introduction =
 
 export const stats = [
   { label: "Total Users", value: "235,000+", from: 1000 },
-  { label: "Published Resources", value: "130+", from: 10 },
+  { label: "Published Resources", value: "150+", from: 10 },
 ];

@@ -20,10 +20,11 @@ function brandLogo(href?: string) {
 export function TextLink({
   className,
   children,
+  showBrandIcon = true,
   ...props
-}: ComponentProps<"a">) {
+}: ComponentProps<"a"> & { showBrandIcon?: boolean }) {
   const external = props.href?.startsWith("http");
-  const Logo = brandLogo(props.href);
+  const Logo = showBrandIcon ? brandLogo(props.href) : null;
 
   return (
     <a
