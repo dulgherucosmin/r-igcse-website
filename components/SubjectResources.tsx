@@ -13,7 +13,6 @@ import { ResourceBank, ResourceBankSkeleton } from "@/components/resource-bank";
 import { ResourceGrid } from "@/components/resource-grid";
 import {
   BackgroundArt,
-  EmptyState,
   pageClassName,
 } from "@/components/resources-shared";
 import { type PageSection, SectionNav } from "@/components/section-nav";
@@ -91,22 +90,27 @@ export function SubjectDetails({
   fullPagePath?: string;
 }) {
   const groups = groupByLevel(resources);
-  const assessments = subject.levels
-    .map((level) => findSubjectAssessment(subject.board, subject.name, level))
-    .filter(
-      (
-        assessment,
-        index,
-        entries,
-      ): assessment is NonNullable<(typeof entries)[number]> =>
-        assessment !== undefined &&
-        entries.findIndex(
-          (entry) =>
-            entry?.board === assessment.board &&
-            entry.subject === assessment.subject &&
-            entry.track === assessment.track,
-        ) === index,
-    );
+  const assessments =
+    resources.length === 0
+      ? []
+      : subject.levels
+          .map((level) =>
+            findSubjectAssessment(subject.board, subject.name, level),
+          )
+          .filter(
+            (
+              assessment,
+              index,
+              entries,
+            ): assessment is NonNullable<(typeof entries)[number]> =>
+              assessment !== undefined &&
+              entries.findIndex(
+                (entry) =>
+                  entry?.board === assessment.board &&
+                  entry.subject === assessment.subject &&
+                  entry.track === assessment.track,
+              ) === index,
+          );
   const subjectCode =
     subject.board === "CAIE"
       ? (assessments.find((assessment) => assessment.code)?.code ??
@@ -200,7 +204,9 @@ export function SubjectDetails({
       </header>
 
       <p className="mt-8 text-muted-foreground">
-        Every resource is written by volunteer students who sat the exam.
+        {resources.length === 0
+          ? "Explore useful study tools and our alumni resource bank."
+          : "Every published resources has been thoroughly reviewed and made by alumni IGCSE/A Level students who have sat through these examinations. "}
       </p>
 
       <SectionNav sections={sections} fullPagePath={fullPagePath} />
@@ -213,16 +219,19 @@ export function SubjectDetails({
         tabIndex={-1}
         className={sectionClassName}
       >
+        <h2
+          id="resources-heading"
+          className="mb-6 font-bold tracking-tight text-2xl underline decoration-primary decoration-3 underline-offset-8"
+        >
+          Published Resources
+        </h2>
         {groups.length === 0 ? (
-          <EmptyState title="No resources for this subject yet." />
+          <p className="text-muted-foreground">
+            r/IGCSE does not have any official resources for this subject yet.
+            You could be the first resource creator!
+          </p>
         ) : (
           <div className="space-y-12">
-            <h2
-              id="resources-heading"
-              className="mb-6 font-bold tracking-tight text-2xl underline decoration-primary decoration-3 underline-offset-8"
-            >
-              Published Resources
-            </h2>
             {groups.map((group) => (
               <section
                 key={group.level}

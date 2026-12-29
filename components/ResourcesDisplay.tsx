@@ -298,11 +298,13 @@ function ResourcesView({
                               {subject.name}
                             </ItemTitle>
                             <ItemDescription className="text-xs">
-                              {subject.resourceCount}{" "}
-                              {subject.resourceCount === 1
-                                ? "resource"
-                                : "resources"}{" "}
-                              available
+                              {subject.resourceCount === 0
+                                ? "Resource bank available"
+                                : `${subject.resourceCount} ${
+                                    subject.resourceCount === 1
+                                      ? "resource"
+                                      : "resources"
+                                  } available`}
                             </ItemDescription>
                           </ItemContent>
                         </Item>

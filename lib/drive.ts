@@ -169,6 +169,13 @@ const SUBJECTS_BY_KEY = new Map(
     subject,
   ]),
 );
+type ResourceBankCatalogEntry = (typeof SUBJECT_CATALOG)[number] & {
+  resourceBankCode: string;
+};
+const RESOURCE_BANK_SUBJECTS = SUBJECT_CATALOG.filter(
+  (subject): subject is ResourceBankCatalogEntry =>
+    subject.resourceBankCode !== undefined,
+);
 
 const FIELD_SEPARATOR = /\s+[|_]\s+/;
 const FILE_EXTENSION = /\.(?:pdf|docx?|pptx?|xlsx?)$/i;
@@ -323,8 +330,37 @@ function subjectsFromResources(resources: DriveResource[]): DriveSubject[] {
   });
 }
 
+function resourceBankSubject(
+  entry: ResourceBankCatalogEntry,
+): DriveSubject {
+  return {
+    id: boardSubjectId("CAIE", entry.name, "IGCSE"),
+    name: entry.name,
+    category: entry.category,
+    board: "CAIE",
+    track: "IGCSE",
+    levels: ["IGCSE"],
+    codes: [entry.resourceBankCode],
+    resourceCount: 0,
+  };
+}
+
 export async function listSubjects(): Promise<DriveSubject[]> {
-  return subjectsFromResources(await listDriveResources());
+  const subjects = subjectsFromResources(await listDriveResources());
+  const existingIds = new Set(subjects.map((subject) => subject.id));
+  const resourceBankSubjects = RESOURCE_BANK_SUBJECTS.map(
+    resourceBankSubject,
+  ).filter((subject) => !existingIds.has(subject.id));
+
+  return [...subjects, ...resourceBankSubjects].sort((a, b) => {
+    const categoryOrder =
+      CATEGORIES.indexOf(a.category) - CATEGORIES.indexOf(b.category);
+    return (
+      categoryOrder ||
+      a.name.localeCompare(b.name) ||
+      a.board.localeCompare(b.board)
+    );
+  });
 }
 
 export async function getSubjectResources(
@@ -333,10 +369,18 @@ export async function getSubjectResources(
   const resources = (await listDriveResources()).filter(
     (resource) => resource.subjectId === id,
   );
-  if (resources.length === 0) return null;
-
   const subject = subjectsFromResources(resources).find(
     (item) => item.id === id,
   );
-  return subject ? { subject, resources } : null;
+  if (subject) return { subject, resources };
+
+  const resourceBankSubjectEntry = RESOURCE_BANK_SUBJECTS.find(
+    (entry) => boardSubjectId("CAIE", entry.name, "IGCSE") === id,
+  );
+  return resourceBankSubjectEntry
+    ? {
+        subject: resourceBankSubject(resourceBankSubjectEntry),
+        resources,
+      }
+    : null;
 }

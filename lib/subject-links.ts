@@ -39,6 +39,99 @@ const englishSecondLanguageLinks = typedLinks("youtube", [
 ]);
 
 export const SUBJECT_LINKS: Record<string, SubjectLinks> = {
+  "CAIE-IGCSE-0654": {
+    links: [
+      ...typedLinks("youtube", [
+        [
+          "Combined/Coordinated Sciences revision video",
+          "https://youtu.be/sWzDmPQdI6E",
+        ],
+      ]),
+      ...typedLinks("websites", [
+        [
+          "IGCSE Combined Science",
+          "https://igcsecombinedscience.wordpress.com/",
+        ],
+        [
+          "Mr Cartlidge's IGCSE Sciences",
+          "https://mrcartlidge.edublogs.org/igcse-sciences/",
+        ],
+      ]),
+    ],
+  },
+  "CAIE-IGCSE-0680": {
+    links: typedLinks("flashcards", [
+      [
+        "Environmental Management Quizlet folder",
+        "https://quizlet.com/aroobaamirr/folders/em?i=2sw03s&x=1xqY",
+      ],
+    ]),
+  },
+  "CAIE-IGCSE-0413": {
+    links: typedLinks("youtube", [
+      [
+        "Physical Education YouTube channel",
+        "https://www.youtube.com/channel/UCPRPeaEhBc0k72Dp_2JRFHg",
+      ],
+    ]),
+  },
+  "CAIE-IGCSE-0493": {
+    links: typedLinks("websites", [
+      [
+        "Islamiyat Past Papers and Notes",
+        "https://sites.google.com/site/islamiyatpastpapers/igcse-islamiyat-notes-and-resources-1",
+      ],
+      ["Islamiyat for Us", "https://islamiyatforus.wordpress.com/"],
+      ["IGCSE Islamiyat", "https://igcseislamiyat.blogspot.com/"],
+      [
+        "IGCSE Islamiyat notes",
+        "https://www.notion.so/IGCSE-Islamiyat-58127d552eb64a1d9d4ff1ec29a21b6e",
+      ],
+    ]),
+  },
+  "CAIE-IGCSE-0495": {
+    links: typedLinks("websites", [
+      [
+        "Sociology notes",
+        "https://backnotes.weebly.com/sociology-0495.html",
+      ],
+      ["Revise Sociology", "https://revisesociology.com/"],
+    ]),
+  },
+  "CAIE-IGCSE-0266": {
+    links: typedLinks("websites", [
+      [
+        "Tuxford Psychology",
+        "https://tuxfordpsychology91.wordpress.com/",
+      ],
+      [
+        "Psychology revision resources",
+        "https://drive.google.com/drive/folders/1JiLXrJZEj0Zfd9EA5qaryGrVx2TR_D7k",
+      ],
+    ]),
+  },
+  "CAIE-IGCSE-0417": {
+    links: [
+      ...typedLinks("websites", [
+        ["ICT Lounge", "https://ictlounge.com/"],
+        [
+          "Mr Lawson's IGCSE ICT",
+          "https://mrlawsonsclassroom.weebly.com/igcse-ict.html",
+        ],
+      ]),
+      ...typedLinks("youtube", [
+        [
+          "ICT YouTube channel 1",
+          "https://www.youtube.com/channel/UCKA7HMB3XnOcWFQHdyh2vng",
+        ],
+        [
+          "ICT YouTube channel 2",
+          "https://www.youtube.com/channel/UC1ZyFKcVjVKDCmtK_8YIc_A",
+        ],
+        ["CODE ROOM", "https://www.youtube.com/@CODE_ROOM/videos"],
+      ]),
+    ],
+  },
   "CAIE-IGCSE-0610": {
     links: [
       ...typedLinks("flashcards", [
